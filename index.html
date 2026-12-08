@@ -71,7 +71,7 @@ h1{font:700 clamp(25px,7vw,44px)/1.05 "Noto Serif KR",serif;margin:0;position:re
 .mck{width:28px;height:28px;min-height:28px;border-radius:50%;border:2px solid var(--ink);padding:0;background:var(--card);display:grid;place-items:center;font-size:15px;line-height:1;color:#fff;flex:none}
 .it.mdone .mck{background:var(--ink)}.it.mdone h3,.it.mdone .body{text-decoration:line-through;color:var(--mute)}.it.mdone{opacity:.8}
 .it[data-mid]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#mbar{flex-wrap:nowrap!important;overflow-x:auto!important;touch-action:pan-x pan-y!important;scrollbar-width:none;padding:2px 2px 4px;scroll-padding:0 12px}#mbar::-webkit-scrollbar{display:none}#mbar button{flex:none}
+#gbar .evchips,#mbar{flex-wrap:nowrap!important;overflow-x:auto!important;touch-action:pan-x pan-y!important;scrollbar-width:none;padding:2px 2px 4px;scroll-padding:0 12px}#mbar::-webkit-scrollbar,#gbar .chips::-webkit-scrollbar{display:none}#mbar button,#gbar .chips button{flex:none}#gbar .chips{scrollbar-width:none}
 .mhint{font-size:12px;color:var(--mute);margin:6px 2px 0}
 .empty{text-align:center;color:var(--mute);padding:48px 12px;border:1px dashed var(--line);border-radius:14px}
 </style>
@@ -519,9 +519,10 @@ function giftBar(){const on=tab==='gift';$('gbar').classList.toggle('on',on);if(
   const G=AG.filter(x=>sumY==='all'||(x.date||'').startsWith(sumY)),lab=sumY==='all'?'전체 기간':sumY+'년';
   const out=G.filter(x=>x.dir!=='in').reduce((a,x)=>a+(+x.amt||0),0),inn=G.filter(x=>x.dir==='in').reduce((a,x)=>a+(+x.amt||0),0);
   const todo=items.filter(x=>x.type==='gift'&&x.dir==='in'&&!x.thanks).length;
+  const gSL=[...$('gbar').querySelectorAll('.chips')].map(c=>c.scrollLeft);
   $('gbar').innerHTML=`<div class="sum"><select id="sumYs" aria-label="합계 연도">${ys.map(v=>`<option value="${v}" ${v===sumY?'selected':''}>${v}년</option>`).join('')}<option value="all" ${sumY==='all'?'selected':''}>전체 기간</option></select><div><small>${lab} 낸 합계</small><b style="color:#ff9aa4">${sumShow?won(out):'••••••원'}</b></div><div><small>${lab} 받은 합계</small><b style="color:#9cc0ff">${sumShow?won(inn):'••••••원'}</b></div><button id="sumT">${sumShow?'가리기':'보기'}</button></div>
   <div class="chips">${[['all','전체'],['out','낸 것'],['in','받은 것'],['todo',`감사 인사 전 ${todo}`]].map(([k,l])=>`<button data-gf="${k}" aria-pressed="${gf===k}">${l}</button>`).join('')}<button data-bulk="1">한꺼번에 입력</button></div>
-  <div class="chips evchips"><button data-ge="all" aria-pressed="${gEv==='all'}">모든 행사</button>${EORD.map(k=>{const v=EVT[k];return `<button data-ge="${k}" aria-pressed="${gEv===k}" style="--eb:${v[1]};--ec:${v[2]}">${esc(v[0])}</button>`}).join('')}</div>`}
+  <div class="chips evchips"><button data-ge="all" aria-pressed="${gEv==='all'}">모든 행사</button>${EORD.map(k=>{const v=EVT[k];return `<button data-ge="${k}" aria-pressed="${gEv===k}" style="--eb:${v[1]};--ec:${v[2]}">${esc(v[0])}</button>`}).join('')}</div>`;$('gbar').querySelectorAll('.chips').forEach((c,i)=>{c.scrollLeft=gSL[i]||0})}
 $('gbar').addEventListener('change',e=>{if(e.target.id==='sumYs'){sumY=e.target.value;render()}});
 const gbDragged=dragSort($('gbar'),'.evchips button[data-ge]:not([data-ge=all])',L=>{EORD=L.map(b=>b.dataset.ge);try{localStorage.setItem('mymemo.evord',JSON.stringify(EORD))}catch(e){}render();toast('행사 버블 순서를 바꿨어요')});
 $('gbar').addEventListener('click',e=>{if(gbDragged())return;if(e.target.closest('[data-bulk]')){openBulk();return}const b=e.target.closest('button');if(!b)return;if(b.id==='sumT')sumShow=!sumShow;if(b.dataset.gf)gf=b.dataset.gf;if(b.dataset.ge)gEv=b.dataset.ge;render()});
