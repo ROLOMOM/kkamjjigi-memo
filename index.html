@@ -53,6 +53,8 @@ body.selmode .fab{display:none}body.selmode #list{padding-bottom:70px}.selm{curs
 .qmemo{min-height:96px;resize:vertical;background:#fffdf5;border-color:#efe6c4;line-height:1.5}
 .hsecs{display:grid;gap:6px;margin-top:10px}.hsecs label{display:flex;align-items:center;gap:8px;font-size:15px}.hsecs input{width:20px;height:20px}
 #cpPin,#cpHome{flex:1 1 45%}
+.gcarry{justify-self:start;min-height:34px;padding:0 12px;font-size:13px;border-radius:10px;border:1px dashed #c9b25a;background:#fffbea;color:#6b5400}
+.pgl{display:grid;gap:6px;margin-bottom:8px}.pgi{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#fffbea;font-size:14px}.pgi span{flex:1}.pgi.done span{text-decoration:line-through;color:var(--mute)}.pgi em{font-style:normal;font-size:12px;color:var(--mute)}.pgi button{min-height:30px;padding:0 10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -422,7 +424,7 @@ textarea.f{min-height:120px;resize:vertical}
 
 <div class="sheet" id="guideS" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="pane gdp">
   <h2 id="gdT">📖 갓효율 메모 사용 설명서</h2>
-  <section class="gds"><h3>✨ 기본</h3><ul><li><b>🏠 홈</b>에는 🎯 올해 목표 포스트잇, ✍️ 바로 쓰는 메모, 📌 메인 고정이 모여 있어요. 설정 → ‘시작 화면 · 홈’에서 바꿀 수 있어요.</li><li>오른쪽 아래 <b>+</b>를 누르면 새로 적어요.</li><li>맨 위 검색 칸에서 사이트·아이디·메모·연관 메모까지 다 찾아져요.</li><li>메뉴 버블(계정·계좌…)을 길게 누른 채 옆으로 끌면 순서가 바뀌어요.</li><li>앱을 켜면 ‘갓효율 MEMO’ 시작 화면이 잠깐 나와요. 누르면 바로 넘어가요.</li></ul></section>
+  <section class="gds"><h3>✨ 기본</h3><ul><li>🎯 목표는 해마다 따로 저장돼요. 새해엔 빈 포스트잇으로 시작하고, ‘📂 지난 목표’에서 작년 목표를 보거나 못 이룬 목표를 올해로 가져와요.</li><li><b>🏠 홈</b>에는 🎯 올해 목표 포스트잇, ✍️ 바로 쓰는 메모, 📌 메인 고정이 모여 있어요. 설정 → ‘시작 화면 · 홈’에서 바꿀 수 있어요.</li><li>오른쪽 아래 <b>+</b>를 누르면 새로 적어요.</li><li>맨 위 검색 칸에서 사이트·아이디·메모·연관 메모까지 다 찾아져요.</li><li>메뉴 버블(계정·계좌…)을 길게 누른 채 옆으로 끌면 순서가 바뀌어요.</li><li>앱을 켜면 ‘갓효율 MEMO’ 시작 화면이 잠깐 나와요. 누르면 바로 넘어가요.</li></ul></section>
   <section class="gds"><h3>🃏 모든 카드 공통</h3><ul><li>✏️ 고치기 · 🗑 지우기. 지워도 바로 뜨는 <b>되돌리기</b>로 살릴 수 있어요.</li><li>카드를 <b>길게 눌렀다 떼면</b> 정리하기 창이 떠요. 지우기, 여러 개 골라 지우기, 모두 가려 두기·보이기를 할 수 있어요.</li><li>카드를 <b>길게 누른 채 위아래로 끌면</b> 순서가 바뀌어요.</li><li>카드를 길게 눌렀다 떼고 ‘📌 맨 위에 고정’을 누르거나, 적을 때 ‘맨 위에 고정’에 체크하면 항상 맨 위에 있어요 (● 표시).</li><li>👁 아이콘을 누르면 그 칸만 가리거나 보여요. 앱을 다시 켜도 기억해요.</li><li>카드 오른쪽 아래 작은 글씨는 작성·수정 시간이에요.</li></ul></section>
   <section class="gds"><h3>🔑 계정</h3><ul><li>비밀번호는 그대로 적지 말고 <b>초성 힌트</b>만 적어요 (‘초성으로 바꾸기’ 버튼).</li><li>한 사이트에 아이디가 여러 개면 <b>+ 아이디 추가</b>로 이어서 적어요.</li><li>자주 쓰는 아이디는 버블로 나와서 누르면 바로 입력돼요.</li><li>⧉ 복사 아이콘으로 아이디를 바로 복사해요.</li></ul></section>
   <section class="gds"><h3>🏦 계좌·번호</h3><ul><li>은행·증권사를 목록에서 고르거나, 자주 쓰는 곳은 버블로 바로 골라요.</li><li>📋 아이콘을 누르면 ‘은행 번호 예금주’가 한 줄로 복사돼요.</li><li>통관번호·기타 번호는 ‘통관번호·기타 번호’ 칸으로 바꿔서 적어요.</li><li>설정의 ‘번호 처음부터 보이기’로 모든 번호를 한꺼번에 보이기·가리기 해요.</li></ul></section>
@@ -438,6 +440,12 @@ textarea.f{min-height:120px;resize:vertical}
   <h2 id="goST">🎯 목표 · 버킷리스트</h2><p class="note">홈 화면 맨 위에 포스트잇처럼 붙어 있어요.</p>
   <input class="f" id="goT" maxlength="40" placeholder="예: 가족과 디즈니 크루즈 타기">
   <div class="btns" style="justify-content:space-between;flex-wrap:wrap"><span style="display:flex;gap:8px"><button type="button" id="goDel" style="color:#b3261e">지우기</button><button type="button" id="goDone"></button></span><span style="display:flex;gap:8px"><button type="button" id="goX">취소</button><button type="button" id="goOk" class="pri">저장</button></span></div>
+</div></div>
+
+<div class="sheet" id="pgS" role="dialog" aria-modal="true" aria-labelledby="pgT"><div class="pane gdp">
+  <h2 id="pgT">📂 지난 목표 · 버킷리스트</h2><p class="note">못 이룬 목표는 ‘올해로’를 눌러 올해 포스트잇으로 가져올 수 있어요.</p>
+  <div id="pgL"></div>
+  <div class="btns" style="justify-content:flex-end"><button type="button" id="pgX" class="pri">닫기</button></div>
 </div></div>
 
 <div class="sheet" id="cf" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><div class="pane">
@@ -538,17 +546,22 @@ const hidF=(x,f)=>x&&x.hf&&f in x.hf?x.hf[f]:hidOf(x);
 const hidOf=x=>x.vis?x.vis==='hide':(x.type==='bank'||x.type==='num')?!numShow:false;
 let GOALS=[],QUICK='',HSEC={goal:1,quick:1,home:1,today:0,recent:0},START='all';
 try{GOALS=JSON.parse(localStorage.getItem('mymemo.goals')||'[]')||[];QUICK=localStorage.getItem('mymemo.quick')||'';Object.assign(HSEC,JSON.parse(localStorage.getItem('mymemo.hsec')||'{}'));START=localStorage.getItem('mymemo.start')||'all'}catch(_){}
+{const cy=new Date().getFullYear();let ch=false;GOALS.forEach(g=>{if(!g.y){g.y=cy;ch=true}});if(ch)try{localStorage.setItem('mymemo.goals',JSON.stringify(GOALS))}catch(_){}}
 const saveGoals=()=>{try{localStorage.setItem('mymemo.goals',JSON.stringify(GOALS))}catch(_){}};
 const saveHome=()=>{try{localStorage.setItem('mymemo.hsec',JSON.stringify(HSEC));localStorage.setItem('mymemo.start',START)}catch(_){}};
 function homeHtml(){const Y=new Date().getFullYear();let h='<div class="home">';
-  if(HSEC.goal){const G=GOALS.length?GOALS.map((g,i)=>`<button type="button" class="post c${i%4}${g.done?' done':''}" data-gid="${g.id}">${g.done?'<i>✔</i>':''}${esc(g.text)}</button>`).join(''):`<button type="button" class="post c0 ph" data-gadd="1">예: 매일 물 2L 마시기</button><button type="button" class="post c1 ph" data-gadd="1">예: 가족 여행 가기</button><button type="button" class="post c2 ph" data-gadd="1">예: 책 12권 읽기</button>`;
-    h+=`<section class="hs"><div class="hh"><b>🎯 ${Y} 목표 · 버킷리스트</b><button type="button" class="hb" data-gadd="1">+ 추가</button></div><div class="posts">${G}</div></section>`}
+  if(HSEC.goal){const GY=GOALS.filter(g=>g.y===Y),past=GOALS.filter(g=>g.y<Y),prevLeft=GOALS.filter(g=>g.y===Y-1&&!g.done&&!g.moved);const G=GY.length?GY.map((g,i)=>`<button type="button" class="post c${i%4}${g.done?' done':''}" data-gid="${g.id}">${g.done?'<i>✔</i>':''}${esc(g.text)}</button>`).join(''):`<button type="button" class="post c0 ph" data-gadd="1">예: 매일 물 2L 마시기</button><button type="button" class="post c1 ph" data-gadd="1">예: 가족 여행 가기</button><button type="button" class="post c2 ph" data-gadd="1">예: 책 12권 읽기</button>`;
+    h+=`<section class="hs"><div class="hh"><b>🎯 ${Y} 목표 · 버킷리스트</b><span style="display:flex;gap:6px">${past.length?'<button type="button" class="hb" data-gpast="1">📂 지난 목표</button>':''}<button type="button" class="hb" data-gadd="1">+ 추가</button></span></div>${prevLeft.length?`<button type="button" class="gcarry" data-gcarry="${Y-1}">📥 ${Y-1}년에 못 이룬 목표 ${prevLeft.length}개 올해로 가져오기</button>`:''}<div class="posts">${G}</div></section>`}
   if(HSEC.quick)h+=`<section class="hs"><div class="hh"><b>✍️ 바로 쓰는 메모</b><button type="button" class="hb" data-qsave="1">메모로 저장</button></div><textarea id="qMemo" class="f qmemo" placeholder="생각나는 걸 바로 적어 두세요. 자동으로 저장돼요.">${esc(QUICK)}</textarea></section>`;
   if(HSEC.today){const T=items.filter(x=>x.type==='todo'&&!x.done&&x.due&&x.due<=today()).sort((a,b)=>(a.due||'').localeCompare(b.due||''));h+=`<section class="hs"><div class="hh"><b>✅ 오늘·지난 할 일</b><button type="button" class="hb" data-gotab="todo">할 일 보기</button></div>${T.length?`<div class="list">${T.map(tdRow).join('')}</div>`:'<p class="hn">오늘까지 할 일이 없어요. 👍</p>'}</section>`}
   if(HSEC.home){const M=items.filter(x=>x.home).sort((a,b)=>okey(a)-okey(b));h+=`<section class="hs"><div class="hh"><b>📌 메인 고정</b></div>${M.length?`<div class="list">${M.map(card).join('')}</div>`:'<p class="hn">카드를 길게 눌렀다 떼고 ‘🏠 메인에 고정’을 누르면 여기에 모여요.</p>'}</section>`}
   if(HSEC.recent){const M=items.filter(x=>x.type==='memo').sort((a,b)=>(b.mt||b.ct||b.ts)-(a.mt||a.ct||a.ts)).slice(0,3);h+=`<section class="hs"><div class="hh"><b>📝 최근 메모</b><button type="button" class="hb" data-gotab="memo">메모 보기</button></div>${M.length?`<div class="list">${M.map(card).join('')}</div>`:'<p class="hn">아직 메모가 없어요.</p>'}</section>`}
   if(!HSEC.goal&&!HSEC.quick&&!HSEC.home&&!HSEC.today&&!HSEC.recent)h+='<p class="hn">설정 → 홈 화면에서 보일 것을 골라 주세요.</p>';
   return h+'</div>'}
+function carryGoals(ids){const Y=new Date().getFullYear();let n=0;ids.forEach(id=>{const g=GOALS.find(x=>x.id===id);if(!g||g.done||g.moved)return;g.moved=Y;GOALS.push({id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),text:g.text,done:false,y:Y,from:g.y});n++});saveGoals();render();if($('pgS').classList.contains('on'))drawPast();toast(n?`목표 ${n}개를 ${Y}년으로 가져왔어요`:'가져올 목표가 없어요')}
+function drawPast(){const Y=new Date().getFullYear();const ys=[...new Set(GOALS.filter(g=>g.y<Y).map(g=>g.y))].sort((a,b)=>b-a);
+  $('pgL').innerHTML=ys.length?ys.map(y=>{const L=GOALS.filter(g=>g.y===y),d=L.filter(g=>g.done).length,left=L.filter(g=>!g.done&&!g.moved).length;return `<section class="gds"><h3>${y}년 <small style="font-weight:500;color:var(--mute)">${L.length}개 중 ${d}개 이룸</small></h3><div class="pgl">${L.map(g=>`<div class="pgi${g.done?' done':''}"><span>${g.done?'✔ ':''}${esc(g.text)}</span>${g.done?'<em>이룸 🎉</em>':g.moved?'<em>올해로 옮김</em>':`<button type="button" data-pc="${g.id}">올해로</button>`}</div>`).join('')}</div>${left?`<button type="button" class="gcarry" data-pcy="${y}">📥 못 이룬 ${left}개 모두 올해로</button>`:''}</section>`}).join(''):'<p class="hn">지난 목표가 아직 없어요.</p>'}
+function openPast(){drawPast();$('pgS').classList.add('on')}
 let gEdit=null;function openGoal(id){gEdit=id;const g=GOALS.find(x=>x.id===id);$('goT').value=g?g.text:'';$('goDone').style.display=g?'':'none';$('goDel').style.display=g?'':'none';if(g)$('goDone').textContent=g.done?'↩ 다시 진행 중으로':'✔ 이뤘어요!';$('goS').classList.add('on');setTimeout(()=>$('goT').focus(),30)}
 const openM=new Set(),openSub=new Set();
 const fw=t=>{if(!t)return '';const d=new Date(t),n=new Date(),p=v=>String(v).padStart(2,'0'),hm=p(d.getHours())+':'+p(d.getMinutes());const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();const df=(day(n)-day(d))/864e5;
@@ -658,10 +671,12 @@ $('sDel').addEventListener('click',()=>{if(!subCtx||!subCtx.sid)return;const x=i
 let cfFn=null;function askDel(msg,fn){$('cfN').textContent=msg;cfFn=fn;$('cf').classList.add('on')}
 $('guideBtn').addEventListener('click',()=>{$('guideS').classList.add('on');$('guideS').querySelector('.pane').scrollTop=0});$('gdX').addEventListener('click',()=>$('guideS').classList.remove('on'));
 $('goX').addEventListener('click',()=>$('goS').classList.remove('on'));
-$('goOk').addEventListener('click',()=>{const t=$('goT').value.trim();if(!t){toast('목표를 적어 주세요');return}if(gEdit){GOALS.find(x=>x.id===gEdit).text=t}else GOALS.push({id:'g'+Date.now().toString(36),text:t,done:false});saveGoals();$('goS').classList.remove('on');render()});
+$('goOk').addEventListener('click',()=>{const t=$('goT').value.trim();if(!t){toast('목표를 적어 주세요');return}if(gEdit){GOALS.find(x=>x.id===gEdit).text=t}else GOALS.push({id:'g'+Date.now().toString(36),text:t,done:false,y:new Date().getFullYear()});saveGoals();$('goS').classList.remove('on');render()});
 $('goT').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('goOk').click()}});
 $('goDone').addEventListener('click',()=>{const g=GOALS.find(x=>x.id===gEdit);if(!g)return;g.done=!g.done;saveGoals();$('goS').classList.remove('on');render();if(g.done)toast('🎉 축하해요! 목표를 이뤘어요')});
 $('goDel').addEventListener('click',()=>{const i=GOALS.findIndex(x=>x.id===gEdit);if(i<0)return;GOALS.splice(i,1);saveGoals();$('goS').classList.remove('on');render();toast('목표를 지웠어요')});
+$('pgX').addEventListener('click',()=>$('pgS').classList.remove('on'));
+$('pgL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pc)carryGoals([b.dataset.pc]);if(b.dataset.pcy)carryGoals(GOALS.filter(g=>g.y===+b.dataset.pcy&&!g.done&&!g.moved).map(g=>g.id))});
 $('cfX').addEventListener('click',()=>{cfFn=null;$('cf').classList.remove('on')});
 $('cfY').addEventListener('click',()=>{const f=cfFn;cfFn=null;$('cf').classList.remove('on');f&&f()});
 function giftCount(keys){const P=new Set(keys.filter(k=>k.startsWith('p:')).map(k=>k.slice(2)));return {P:[...P],n:items.filter(x=>x.type==='gift'&&P.has(x.title)).length}}
@@ -830,6 +845,8 @@ document.addEventListener('click',e=>{if(listDragged()&&!e.target.closest('#list
 $('list').addEventListener('click',e=>{
   if(listDragged()){e.stopPropagation();return}if(selM){const a=e.target.closest('[data-oid]');if(a){const k=a.dataset.oid;selM.has(k)?selM.delete(k):selM.add(k);render()}return}{const bx=e.target.closest('[data-bx]');if(bx&&!e.target.closest('button,a')){const id=bx.dataset.bx;openM.has(id)?openM.delete(id):openM.add(id);render();return}}const b=e.target.closest('button');if(!b)return;
   if(b.dataset.gadd){openGoal(null);return}
+  if(b.dataset.gpast){openPast();return}
+  if(b.dataset.gcarry){carryGoals(GOALS.filter(g=>g.y===+b.dataset.gcarry&&!g.done&&!g.moved).map(g=>g.id));return}
   if(b.dataset.gid){openGoal(b.dataset.gid);return}
   if(b.dataset.gotab){tab=b.dataset.gotab;try{localStorage.setItem('mymemo.last',tab)}catch(_){}render();window.scrollTo(0,0);return}
   if(b.dataset.qsave){const t=($('qMemo')||{}).value||'';if(!t.trim()){toast('먼저 내용을 적어 주세요');return}const lines=t.trim().split('\n');items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:'memo',title:lines[0].slice(0,40),body:lines.length>1?lines.slice(1).join('\n').trim():'',cat:MCATS[0]||'일상',ts:Date.now(),ct:Date.now()});QUICK='';try{localStorage.setItem('mymemo.quick','')}catch(_){}save();render();toast('메모로 저장했어요. 메모 탭에서 볼 수 있어요');return}
