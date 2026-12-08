@@ -397,7 +397,7 @@ textarea.f{min-height:120px;resize:vertical}
   <div id="sPull" style="display:none"><input class="f" id="spQ" placeholder="메모 제목·내용으로 찾기" autocomplete="off"><div id="spL" class="mgl"></div></div>
   <div id="sNew"><div class="two"><div><label for="sD">날짜</label><input class="f" type="date" id="sD"></div><div><label for="sTt">제목 (선택)</label><input class="f" id="sTt" placeholder="예: 2차 수정본"></div></div>
   <label for="sB">내용</label><textarea class="f" id="sB" rows="8" style="resize:vertical;min-height:160px" placeholder="예: 엄마 아빠께, 올해도 정말 고마웠어요…"></textarea></div>
-  <div class="btns" style="justify-content:space-between"><button type="button" id="sDel" style="color:#b3261e">지우기</button><span style="display:flex;gap:8px"><button type="button" id="sX">취소</button><button type="button" id="sOk" class="pri">저장</button></span></div>
+  <div class="btns" style="justify-content:space-between"><span style="display:flex;gap:8px"><button type="button" id="sDel" style="color:#b3261e">지우기</button><button type="button" id="sOut">↗ 떼어 내기</button></span><span style="display:flex;gap:8px"><button type="button" id="sX">취소</button><button type="button" id="sOk" class="pri">저장</button></span></div>
 </div></div>
 
 <div class="sheet" id="mg" role="dialog" aria-modal="true" aria-labelledby="mgT"><div class="pane">
@@ -414,7 +414,7 @@ textarea.f{min-height:120px;resize:vertical}
   <section class="gds"><h3>🔑 계정</h3><ul><li>비밀번호는 그대로 적지 말고 <b>초성 힌트</b>만 적어요 (‘초성으로 바꾸기’ 버튼).</li><li>한 사이트에 아이디가 여러 개면 <b>+ 아이디 추가</b>로 이어서 적어요.</li><li>자주 쓰는 아이디는 버블로 나와서 누르면 바로 입력돼요.</li><li>⧉ 복사 아이콘으로 아이디를 바로 복사해요.</li></ul></section>
   <section class="gds"><h3>🏦 계좌·번호</h3><ul><li>은행·증권사를 목록에서 고르거나, 자주 쓰는 곳은 버블로 바로 골라요.</li><li>📋 아이콘을 누르면 ‘은행 번호 예금주’가 한 줄로 복사돼요.</li><li>통관번호·기타 번호는 ‘통관번호·기타 번호’ 칸으로 바꿔서 적어요.</li><li>설정의 ‘번호 처음부터 보이기’로 모든 번호를 한꺼번에 보이기·가리기 해요.</li></ul></section>
   <section class="gds"><h3>💌 경조사</h3><ul><li><span style="color:var(--out);font-weight:700">빨강 = 내가 낸 것</span>, <span style="color:var(--in);font-weight:700">파랑 = 내가 받은 것</span>. 한 사람에게 낸 것과 받은 것이 함께 보여요.</li><li>맨 위에서 연도를 골라 낸 합계·받은 합계를 봐요.</li><li>행사 버블(결혼·장례…)로 골라 보고, 길게 끌어 순서도 바꿔요.</li><li>‘한꺼번에 입력’: 결혼식 방명록을 엑셀에서 복사해 붙여 넣으면 한 번에 들어가요.</li><li>받은 것은 ‘감사 인사 완료’로 표시해 두면 ‘감사 인사 전’에서 빠져요.</li><li>사람 카드를 지우면 그 사람 기록이 다 지워져서 한 번 더 물어봐요.</li></ul></section>
-  <section class="gds"><h3>📝 메모</h3><ul><li>분류 버블로 골라 보고, 분류 이름·색은 ‘분류 편집’에서 바꿔요.</li><li>긴 메모는 3줄만 보이고, 누르면 다 펼쳐져요.</li><li>사진은 한 메모에 10장까지 넣을 수 있어요.</li><li><b>🔗 연관 메모</b>: 같은 주제 글을 한 메모 안에 날짜별로 줄줄이 모아요 (예: 엄빠에게 쓰는 편지).</li><li>메모 카드의 ‘🔗 연관 메모 추가’ → <b>새로 쓰기</b> 또는 <b>기존 메모 가져오기</b>를 골라요.</li><li>+로 새 메모를 쓸 때 ‘🔗 연관 메모로 넣기’에서 넣을 메모를 고르면 바로 그 안에 들어가요.</li><li>따로 적은 메모를 길게 눌러 ‘📎 다른 메모 안에 연관 메모로 넣기’로 합칠 수도 있어요. 여러 개 골라 [합치기]도 돼요.</li><li>‘할 일’ 분류 메모에는 체크 동그라미가 생겨요.</li></ul></section>
+  <section class="gds"><h3>📝 메모</h3><ul><li>분류 버블로 골라 보고, 분류 이름·색은 ‘분류 편집’에서 바꿔요.</li><li>긴 메모는 3줄만 보이고, 누르면 다 펼쳐져요.</li><li>사진은 한 메모에 10장까지 넣을 수 있어요.</li><li><b>🔗 연관 메모</b>: 같은 주제 글을 한 메모 안에 날짜별로 줄줄이 모아요 (예: 엄빠에게 쓰는 편지).</li><li>메모 카드의 ‘🔗 연관 메모 추가’ → <b>새로 쓰기</b> 또는 <b>기존 메모 가져오기</b>를 골라요.</li><li>+로 새 메모를 쓸 때 ‘🔗 연관 메모로 넣기’에서 넣을 메모를 고르면 바로 그 안에 들어가요.</li><li>연관 메모 옆 ↗ 아이콘을 누르면 다시 따로 떼어 내서 독립 메모가 돼요.</li><li>따로 적은 메모를 길게 눌러 ‘📎 다른 메모 안에 연관 메모로 넣기’로 합칠 수도 있어요. 여러 개 골라 [합치기]도 돼요.</li><li>‘할 일’ 분류 메모에는 체크 동그라미가 생겨요.</li></ul></section>
   <section class="gds"><h3>✅ 할 일</h3><ul><li>위 칸에 적고 Enter를 눌러요. 날짜를 넣으면 마감일 표시가 붙어요.</li><li>동그라미를 누르면 완료되고, 완료한 일은 아래로 모여요.</li></ul></section>
   <section class="gds"><h3>🔒 안전하게 쓰기</h3><ul><li>모든 내용은 <b>내 폰에만</b> 저장돼요. 아무 데도 보내지 않아요.</li><li>폰을 바꾸거나 앱을 지우기 전에 꼭 <b>백업</b>하세요. 백업 비밀번호는 어디에도 저장되지 않아요.</li><li>앱 잠금 PIN을 잊으면 메모장을 지우고 새로 시작해야 해요. 잠금을 켜기 전에 꼭 백업하세요.</li><li>백업한 지 30일이 지나면 알려 줘요.</li></ul></section>
   <p class="note" style="text-align:center;margin-top:14px">made by 갓효율 희영</p>
@@ -479,7 +479,7 @@ function renderTabs(){
   $('tabs').innerHTML=['all',...TORD].map(t=>{const l=TL[t];return `<button data-tab="${t}" aria-pressed="${tab===t}">${l}${t==='todo'&&c(t)?`<span class="n">${c(t)}</span>`:''}</button>`}).join('');
 }
 const SV=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IC={edit:SV('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>'),del:SV('<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>'),eye:SV('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),eyeoff:SV('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/>'),copy:SV('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),line:SV('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/>')};
+const IC={edit:SV('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>'),del:SV('<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>'),eye:SV('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),eyeoff:SV('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/>'),copy:SV('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),out:SV('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),line:SV('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/>')};
 const ib=(attr,ic,lab)=>`<button class="ib" ${attr} aria-label="${lab}" title="${lab}">${IC[ic]}</button>`;
 function row(k,v,id,copy,f){
   const it=items.find(y=>y.id===id);const show=!f||!hidF(it,f);
@@ -523,8 +523,11 @@ const fw=t=>{if(!t)return '';const d=new Date(t),n=new Date(),p=v=>String(v).pad
 const whenTxt=x=>{const c=x.ct||x.ts;if(!c)return '';let t='🕒 '+fw(c)+' 작성';if(x.mt&&x.mt-c>60000)t+=' · '+fw(x.mt)+' 수정';return t};
 const fdate=d=>d?d.replace(/-/g,'.'):'';
 function subsHtml(x){const S=x.subs||[];if(!S.length)return '';const op=openSub.has(x.id);let h=`<button type="button" class="subt" data-subt="${x.id}">🔗 연관 메모 ${S.length}개 ${op?'▴':'▾'}</button>`;
-  if(op){h+=`<div class="subs">${[...S].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.ts-a.ts).map(u=>`<div class="sub"><div class="sh"><b>${esc(fdate(u.date))}</b><span class="st">${esc(u.title||'')}</span><span class="ibs">${ib(`data-subcp="${x.id}|${u.id}"`,'copy','복사')}${ib(`data-subed="${x.id}|${u.id}"`,'edit','고치기')}${ib(`data-subdel="${x.id}|${u.id}"`,'del','지우기')}</span></div>${u.body?`<div class="body${openM.has(u.id)?' open':''}" data-bx="${u.id}">${esc(u.body)}</div>`:''}${u.photos&&u.photos.length?`<div class="thumbs">${u.photos.map(id=>`<img data-pid="${esc(id)}" alt="메모 사진">`).join('')}</div>`:''}</div>`).join('')}<button type="button" class="subadd" data-subadd="${x.id}">+ 연관 메모 추가</button></div>`}
+  if(op){h+=`<div class="subs">${[...S].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.ts-a.ts).map(u=>`<div class="sub"><div class="sh"><b>${esc(fdate(u.date))}</b><span class="st">${esc(u.title||'')}</span><span class="ibs">${ib(`data-subout="${x.id}|${u.id}"`,'out','따로 떼어 내기')}${ib(`data-subcp="${x.id}|${u.id}"`,'copy','복사')}${ib(`data-subed="${x.id}|${u.id}"`,'edit','고치기')}${ib(`data-subdel="${x.id}|${u.id}"`,'del','지우기')}</span></div>${u.body?`<div class="body${openM.has(u.id)?' open':''}" data-bx="${u.id}">${esc(u.body)}</div>`:''}${u.photos&&u.photos.length?`<div class="thumbs">${u.photos.map(id=>`<img data-pid="${esc(id)}" alt="메모 사진">`).join('')}</div>`:''}</div>`).join('')}<button type="button" class="subadd" data-subadd="${x.id}">+ 연관 메모 추가</button></div>`}
   return h}
+function detachSub(m,u){const x=items.find(y=>y.id===m);if(!x)return;const i=(x.subs||[]).findIndex(z=>z.id===u);if(i<0)return;const v=x.subs[i];
+  const ts=v.date?new Date(v.date+'T12:00').getTime():(v.ts||Date.now());const nm={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:'memo',title:v.title||((x.title||'메모')+' '+fdate(v.date||'')).trim(),body:v.body||'',cat:mcOf(x),ts:Date.now(),ct:v.ts||ts,pin:false};if(v.photos&&v.photos.length)nm.photos=v.photos.slice();
+  x.subs.splice(i,1);items.unshift(nm);undo={detach:{m,i,v,nid:nm.id}};save();render();toast(`‘${nm.title}’ 메모를 따로 떼어 냈어요`,true)}
 let subCtx=null,mgSrc=[],sMode='new',spSel=new Set();
 function setSMode(m){sMode=m;document.querySelectorAll('#sMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===m));$('sNew').style.display=m==='new'?'':'none';$('sPull').style.display=m==='pull'?'':'none';$('sOk').textContent=m==='pull'?'가져오기':'저장';if(m==='pull'){$('spQ').value='';drawSp()}}
 function drawSp(){const q=$('spQ').value.trim().toLowerCase();const mid=subCtx&&subCtx.mid;const L=items.filter(x=>x.type==='memo'&&x.id!==mid&&(!q||(x.title||'').toLowerCase().includes(q)||(x.body||'').toLowerCase().includes(q))).sort((a,b)=>okey(a)-okey(b));
@@ -542,7 +545,7 @@ function doMerge(tid){const t=items.find(x=>x.id===tid);if(!t)return;const S=mgS
 function openSubEd(mid,sid){const x=items.find(y=>y.id===mid);if(!x)return;const u=sid&&(x.subs||[]).find(v=>v.id===sid);subCtx={mid,sid:u?sid:null};
   $('subT').textContent=u?'연관 메모 고치기':'연관 메모 추가';$('subN').textContent=`‘${x.title||'제목 없음'}’ 메모 안에 함께 모아 둬요.`;
   sMode='new';spSel=new Set();$('sMode').style.display=u?'none':'';setSMode('new');
-  $('sD').value=u?u.date||'':today();$('sTt').value=u?u.title||'':'';$('sB').value=u?u.body||'':'';$('sDel').style.display=u?'':'none';$('subS').classList.add('on');setTimeout(()=>$('sB').focus(),30)}
+  $('sD').value=u?u.date||'':today();$('sTt').value=u?u.title||'':'';$('sB').value=u?u.body||'':'';$('sDel').style.display=u?'':'none';$('sOut').style.display=u?'':'none';$('subS').classList.add('on');setTimeout(()=>$('sB').focus(),30)}
 let selM=null,selTab='';
 function selUI(){const on=!!selM;$('selMg').style.display=on&&selTab==='memo'?'':'none';if(on)$('selMg').disabled=!selM.size;document.body.classList.toggle('selmode',on);$('selBar').classList.toggle('on',on);if(on){$('selN').textContent=selM.size+'개 선택';$('selDel').disabled=!selM.size}}
 const okey=x=>x.ord!=null?x.ord:-x.ts;
@@ -612,6 +615,7 @@ function delKeys(keys){const S=new Set(keys),P=new Set(keys.filter(k=>k.startsWi
 $('sMode').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(b)setSMode(b.dataset.sm)});
 $('spQ').addEventListener('input',drawSp);
 $('spL').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const id=b.dataset.sp;spSel.has(id)?spSel.delete(id):spSel.add(id);drawSp()});
+$('sOut').addEventListener('click',()=>{if(!subCtx||!subCtx.sid)return;$('subS').classList.remove('on');detachSub(subCtx.mid,subCtx.sid)});
 $('sX').addEventListener('click',()=>$('subS').classList.remove('on'));
 $('sOk').addEventListener('click',()=>{if(!subCtx)return;if(sMode==='pull'){if(!spSel.size){toast('가져올 메모를 골라 주세요');return}mgSrc=[...spSel];$('subS').classList.remove('on');doMerge(subCtx.mid);return}const x=items.find(y=>y.id===subCtx.mid);if(!x)return;const body=$('sB').value.trim(),title=$('sTt').value.trim();if(!body&&!title){toast('내용을 적어 주세요');return}x.subs=x.subs||[];
   if(subCtx.sid){const u=x.subs.find(v=>v.id===subCtx.sid);Object.assign(u,{date:$('sD').value,title,body})}else x.subs.push({id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:$('sD').value,title,body,ts:Date.now()});
@@ -785,6 +789,7 @@ $('list').addEventListener('click',e=>{
   if(b.dataset.subt){const id=b.dataset.subt;openSub.has(id)?openSub.delete(id):openSub.add(id);render();return}
   if(b.dataset.subadd){openSubEd(b.dataset.subadd,null);return}
   if(b.dataset.subed){const[m,u]=b.dataset.subed.split('|');openSubEd(m,u);return}
+  if(b.dataset.subout){const[m,u]=b.dataset.subout.split('|');detachSub(m,u);return}
   if(b.dataset.subcp){const[m,u]=b.dataset.subcp.split('|');const v=((items.find(y=>y.id===m)||{}).subs||[]).find(z=>z.id===u);if(v)navigator.clipboard.writeText(v.body||'').then(()=>toast('복사했어요'),()=>toast('복사가 막혀 있어요'));return}
   if(b.dataset.subdel){const[m,u]=b.dataset.subdel.split('|');const x=items.find(y=>y.id===m);const i=(x.subs||[]).findIndex(z=>z.id===u);if(i<0)return;const v=x.subs.splice(i,1)[0];undo={sub:{m,i,v}};save();render();toast('연관 메모를 지웠어요',true);return}
   if(b.dataset.edit)openEd(items.find(x=>x.id===b.dataset.edit));
@@ -799,7 +804,7 @@ $('list').addEventListener('click',e=>{
   if(b.dataset.copy){const[id,f]=b.dataset.copy.split('|');const x=items.find(y=>y.id===id);
     try{const val=f==='line'?[x.title,x.value,x.owner].filter(Boolean).join(' '):/^m\d+$/.test(f)?(((x.more||[])[+f.slice(1)]||{}).user||''):(x[f]||'');navigator.clipboard.writeText(val).then(()=>toast(f==='line'?'은행·번호·예금주를 한 줄로 복사했어요':'복사했어요'),()=>toast('복사가 막혀 있어요. 길게 눌러 직접 복사하세요'))}catch(err){toast('복사가 막혀 있어요')}}
 });
-$('tUndo').addEventListener('click',()=>{if(undo){if(undo.merge){const t=items.find(y=>y.id===undo.merge.tid);if(t)t.subs=(t.subs||[]).filter(u=>!undo.merge.added.includes(u.id));items.push(...undo.merge.list)}else if(undo.sub){const x=items.find(y=>y.id===undo.sub.m);if(x){x.subs=x.subs||[];x.subs.splice(undo.sub.i,0,undo.sub.v)}}else if(undo.list)items.push(...undo.list);else items.splice(undo.i,0,undo.x);undo=null;save();render();toast('되돌렸어요')}});
+$('tUndo').addEventListener('click',()=>{if(undo){if(undo.detach){const d=undo.detach;items=items.filter(y=>y.id!==d.nid);const x=items.find(y=>y.id===d.m);if(x){x.subs=x.subs||[];x.subs.splice(d.i,0,d.v)}}else if(undo.merge){const t=items.find(y=>y.id===undo.merge.tid);if(t)t.subs=(t.subs||[]).filter(u=>!undo.merge.added.includes(u.id));items.push(...undo.merge.list)}else if(undo.sub){const x=items.find(y=>y.id===undo.sub.m);if(x){x.subs=x.subs||[];x.subs.splice(undo.sub.i,0,undo.sub.v)}}else if(undo.list)items.push(...undo.list);else items.splice(undo.i,0,undo.x);undo=null;save();render();toast('되돌렸어요')}});
 $('clrSample').addEventListener('click',()=>{items=items.filter(x=>!x.sample);save();render()});
 $('bkBtn').addEventListener('click',()=>{$('setup').classList.remove('on');drawBk();$('bkTx').value='';$('bkPw').value=$('bkPw2').value=$('rsPw').value='';$('bk').classList.add('on')});
 $('bkClose').addEventListener('click',closeAll);
