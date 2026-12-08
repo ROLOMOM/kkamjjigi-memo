@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b1a3a">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512-maskable.png">
 <style>
 /* VOICE: 조용하고 단정한 개인 수첩
    IDEA: 고무줄 달린 포켓 수첩 — 탭이 책갈피 색인처럼 붙어 있음
@@ -38,8 +38,8 @@ body.selmode .fab{display:none}body.selmode #list{padding-bottom:70px}.selm{curs
 .sub .thumbs img{width:56px;height:56px}
 .when{font-size:11px;color:#8a94a8;letter-spacing:-.1px;justify-self:end;line-height:1.2;margin-top:1px}.td .tt .when{display:block;margin-top:2px;font-size:11px}
 #splash{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;transition:opacity .45s ease,visibility .45s}#splash.out{opacity:0;visibility:hidden}
-.sp-in{display:grid;justify-items:center;gap:18px;animation:spUp .7s ease both}.sp-logo{width:168px;height:168px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-content:center;justify-items:center;line-height:1.05;box-shadow:0 12px 30px rgba(11,26,58,.22)}
-.sp-k{font-size:38px;font-weight:800;letter-spacing:-1px}.sp-m{font-size:22px;font-weight:700;letter-spacing:6px;padding-left:6px;margin-top:6px;opacity:.85}.sp-by{font-size:14px;color:var(--mute);letter-spacing:.3px;animation:spUp .7s .25s ease both}
+.sp-in{display:grid;justify-items:center;gap:18px;animation:spUp .7s ease both}.sp-logo{width:176px;height:176px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-content:center;justify-items:center;line-height:1.0;box-shadow:0 12px 30px rgba(11,26,58,.22)}
+.sp-k{font-size:56px;font-weight:900;letter-spacing:-2px}.sp-m{font-size:31px;font-weight:900;letter-spacing:3px;padding-left:3px;margin-top:3px}.sp-by{font-size:14px;color:var(--mute);letter-spacing:.3px;animation:spUp .7s .25s ease both}
 @keyframes spUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.sp-in,.sp-by{animation:none}#splash{transition:none}}
 .cfoot{display:flex;align-items:center;gap:8px;margin-top:1px}.cfoot .when{margin-left:auto}.subadd.sm{min-height:26px;padding:0 9px;font-size:12px;border-radius:8px}
 .mgl button.on{background:#eef3fc;border-color:var(--ink)}.mgl .ck2{width:22px;height:22px;border-radius:50%;border:2px solid #9fb0d0;flex:none;display:grid;place-items:center;font-size:12px;color:#fff}.mgl button.on .ck2{background:var(--ink);border-color:var(--ink)}
@@ -58,6 +58,14 @@ body.selmode .fab{display:none}body.selmode #list{padding-bottom:70px}.selm{curs
 .who{font-weight:700;color:var(--ink);margin-right:4px}
 .dir.pm{width:26px;height:26px;padding:0;display:inline-grid;place-items:center;font-size:18px;line-height:1;border-radius:50%}
 .blg{display:grid;gap:6px;max-height:260px;overflow:auto;margin-top:4px}.blr{display:grid;grid-template-columns:1.2fr 1fr 1.1fr 32px;gap:4px;align-items:center}.blr input{min-width:0;min-height:36px;padding:4px 8px;font-size:14px;border:1px solid var(--line);border-radius:8px;background:#fff}.blr input[data-bf=amt]{text-align:right;font-weight:700}.blr button{min-height:32px;width:32px;padding:0;font-size:14px;color:var(--mute)}.blr.bad input{border-color:#f0a3ab;background:#fff5f6}
+.rte{display:grid;gap:6px}.rtb{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:4px;border:1px solid var(--line);border-radius:10px;background:#f7f9fd}.rtb button{min-width:36px;min-height:34px;padding:0 8px;font-size:15px;border-radius:8px;background:#fff;color:var(--ink)}.rsep{width:1px;height:20px;background:var(--line);margin:0 2px}.rfsb{margin-left:auto}
+.rpop{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 6px 16px rgba(11,26,58,.12)}.rpop[hidden]{display:none}.rpop button{min-height:34px;padding:0 10px;font-size:14px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}.rpop i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.rted{min-height:150px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;outline:none;cursor:text}.rted.empty::before{content:attr(data-ph);color:#9aa3b5;pointer-events:none}
+.rte.fs{position:fixed;inset:0;z-index:60;background:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));grid-template-rows:auto auto 1fr}.rte.fs .rted{min-height:0;height:100%;overflow:auto;font-size:17px;border:0;padding:8px 4px}.rte.fs .rfsb{background:var(--ink);color:#fff}body.rtefs{overflow:hidden}
+.body.rich{white-space:normal}
+.rhint{margin:0;font-size:12px;color:#8a94a8}.rte.fs .rhint{display:none}.rted.empty::before{white-space:pre-wrap;display:block;text-align:left}
+.mv{position:fixed;inset:0;z-index:65;background:#fff;display:grid;grid-template-rows:auto 1fr}.mv[hidden]{display:none}.mvh{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid var(--line)}.mvh button{min-height:38px;padding:0 14px;font-size:15px;border-radius:10px}
+.mvb{overflow:auto;padding:16px 18px calc(24px + env(safe-area-inset-bottom));display:grid;gap:8px;align-content:start}.mvb h2{margin:0;font-size:22px;line-height:1.35}.mvw{font-size:12px;color:#8a94a8}.mvbody{font-size:17px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}.mvbody.rich{white-space:normal}.mvc:empty{display:none}
 </style>
 </head>
 <body>
@@ -174,7 +182,7 @@ button.ib{width:32px;height:32px;min-height:32px;min-width:32px;padding:0;displa
 <form class="tadd" id="tadd"><input type="text" id="qT" placeholder="할 일을 적고 Enter" aria-label="새 할 일"><input type="date" id="qD" aria-label="기한"><button type="submit">추가</button></form>
 <div class="gbar" id="gbar"></div>
 <div class="chips evchips" id="mbar" style="display:none;margin-top:10px"></div>
-<p class="mhint" id="mhint" style="display:none">누르면 전체 내용, 길게 누르면 분류 바꾸기·지우기, 길게 누른 채 끌면 순서 바꾸기예요.</p>
+<p class="mhint" id="mhint" style="display:none">💡 메모를 <b>두 번 누르면 큰 화면</b>으로 볼 수 있어요. 한 번 누르면 펼치기, 길게 누르면 분류·지우기, 길게 끌면 순서 바꾸기예요.</p>
 <section class="list" id="list" aria-live="polite"></section>
 
 <style>
@@ -280,7 +288,20 @@ textarea.f{min-height:120px;resize:vertical}
       <div id="mParW"><label for="mPar">🔗 연관 메모로 넣기 (선택)</label><select class="f" id="mPar"></select></div>
       <label for="mC">분류</label><select class="f" id="mC"></select>
       <label for="mT">제목</label><input class="f" id="mT">
-      <label for="mB">내용</label><textarea class="f" id="mB"></textarea><button type="button" id="mSub" class="addid" style="display:none">🔗 연관 메모 추가 (같은 메모 안에 줄줄이 모아 두기)</button>
+      <label for="mBE">내용</label><textarea class="f" id="mB" hidden aria-hidden="true" tabindex="-1"></textarea>
+      <div class="rte" id="rte"><div class="rtb" id="rtb" role="toolbar" aria-label="글자 꾸미기">
+        <button type="button" data-rc="bold" aria-label="굵게" title="굵게"><b>B</b></button>
+        <button type="button" data-rc="strikeThrough" aria-label="줄 긋기" title="줄 긋기"><s>S</s></button>
+        <span class="rsep"></span>
+        <button type="button" data-rp="fc" aria-label="글자 색" title="글자 색"><span style="border-bottom:3px solid #d62839;font-weight:800">가</span></button>
+        <button type="button" data-rp="hl" aria-label="형광펜" title="형광펜"><span style="background:#fff176;padding:0 3px;font-weight:700">가</span></button>
+        <button type="button" data-rp="fs" aria-label="글자 크기" title="글자 크기"><span style="font-size:12px">가</span><span style="font-size:17px;font-weight:700">가</span></button>
+        <span class="rsep"></span>
+        <button type="button" data-rc="removeFormat" aria-label="꾸미기 지우기" title="꾸미기 지우기">⌫</button>
+        <button type="button" data-rfs="1" aria-label="크게 쓰기" title="크게 쓰기 (두 번 눌러도 돼요)" class="rfsb">⤢</button>
+      </div>
+      <div class="rpop" id="rpop" hidden></div>
+      <div class="f rted" id="mBE" contenteditable="true" role="textbox" aria-multiline="true" aria-label="메모 내용" data-ph="여기에 내용을 적어요.&#10;👆👆 이 칸을 두 번 누르면 큰 화면으로 쓸 수 있어요."></div><p class="rhint">💡 내용 칸을 <b>두 번 누르면</b> 큰 화면으로 볼 수 있어요</p></div><button type="button" id="mSub" class="addid" style="display:none">🔗 연관 메모 추가 (같은 메모 안에 줄줄이 모아 두기)</button>
       <label for="mPf">사진 (선택)</label>
       <div class="phs" id="mPh"></div>
       <input class="f" type="file" id="mPf" accept="image/*" multiple>
@@ -432,14 +453,16 @@ textarea.f{min-height:120px;resize:vertical}
 
 <div class="sheet" id="guideS" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="pane gdp">
   <h2 id="gdT">📖 갓효율 메모 사용 설명서</h2>
-  <section class="gds"><h3>✨ 기본</h3><ul><li>🎯 목표는 해마다 따로 저장돼요. 새해엔 빈 포스트잇으로 시작하고, ‘📂 지난 목표’에서 작년 목표를 보거나 못 이룬 목표를 올해로 가져와요.</li><li><b>🏠 홈</b>에는 🎯 올해 목표 포스트잇, ✍️ 바로 쓰는 메모, 📌 메인 고정이 모여 있어요. 설정 → ‘시작 화면 · 홈’에서 바꿀 수 있어요.</li><li>오른쪽 아래 <b>+</b>를 누르면 새로 적어요.</li><li>맨 위 검색 칸에서 사이트·아이디·메모·연관 메모까지 다 찾아져요.</li><li>메뉴 버블(계정·계좌…)을 길게 누른 채 옆으로 끌면 순서가 바뀌어요.</li><li>앱을 켜면 ‘갓효율 MEMO’ 시작 화면이 잠깐 나와요. 누르면 바로 넘어가요.</li></ul></section>
-  <section class="gds"><h3>🃏 모든 카드 공통</h3><ul><li>✏️ 고치기 · 🗑 지우기. 지워도 바로 뜨는 <b>되돌리기</b>로 살릴 수 있어요.</li><li>카드를 <b>길게 눌렀다 떼면</b> 정리하기 창이 떠요. 지우기, 여러 개 골라 지우기, 모두 가려 두기·보이기를 할 수 있어요.</li><li>카드를 <b>길게 누른 채 위아래로 끌면</b> 순서가 바뀌어요.</li><li>카드를 길게 눌렀다 떼고 ‘📌 맨 위에 고정’을 누르거나, 적을 때 ‘맨 위에 고정’에 체크하면 항상 맨 위에 있어요 (● 표시).</li><li>👁 아이콘을 누르면 그 칸만 가리거나 보여요. 앱을 다시 켜도 기억해요.</li><li>카드 오른쪽 아래 작은 글씨는 작성·수정 시간이에요.</li></ul></section>
-  <section class="gds"><h3>🔑 계정</h3><ul><li>비밀번호는 그대로 적지 말고 <b>초성 힌트</b>만 적어요 (‘초성으로 바꾸기’ 버튼).</li><li>한 사이트에 아이디가 여러 개면 <b>+ 아이디 추가</b>로 이어서 적어요.</li><li>자주 쓰는 아이디는 버블로 나와서 누르면 바로 입력돼요.</li><li>⧉ 복사 아이콘으로 아이디를 바로 복사해요.</li></ul></section>
-  <section class="gds"><h3>🏦 계좌·번호</h3><ul><li>은행·증권사를 목록에서 고르거나, 자주 쓰는 곳은 버블로 바로 골라요.</li><li>📋 아이콘을 누르면 ‘은행 번호 예금주’가 한 줄로 복사돼요.</li><li>통관번호·기타 번호는 ‘통관번호·기타 번호’ 칸으로 바꿔서 적어요.</li><li>설정의 ‘번호 처음부터 보이기’로 모든 번호를 한꺼번에 보이기·가리기 해요.</li></ul></section>
-  <section class="gds"><h3>💌 경조사</h3><ul><li><span style="color:var(--out);font-weight:700">빨강 − = 내가 낸 것</span>, <span style="color:var(--in);font-weight:700">파랑 + = 내가 받은 것</span>. 한 사람에게 낸 것과 받은 것이 함께 보여요.</li><li>맨 위에서 연도를 골라 낸 합계·받은 합계를 봐요.</li><li>행사 버블(결혼·장례…)로 골라 보고, 길게 끌어 순서도 바꿔요.</li><li>‘누구의 경조사’ 칸에 시아버지·친구 아들처럼 적으면 ‘시아버지 장례’로 표시돼요.</li><li>‘📥 일괄 업로드’: 방명록을 엑셀에서 복사해 붙여 넣고 ‘내가 받은 것 · 장례 · 시아버지’처럼 한 번만 정하면 모두 그렇게 들어가요.</li><li>설정의 ‘금액 처음부터 보이기’로 모든 금액을 한꺼번에 보이기·가리기 해요.</li><li>사람 카드를 지우면 그 사람 기록이 다 지워져서 한 번 더 물어봐요.</li></ul></section>
-  <section class="gds"><h3>📝 메모</h3><ul><li>분류 버블로 골라 보고, 분류 이름·색은 ‘분류 편집’에서 바꿔요.</li><li>긴 메모는 3줄만 보이고, 누르면 다 펼쳐져요.</li><li>사진은 한 메모에 10장까지 넣을 수 있어요.</li><li><b>🔗 연관 메모</b>: 같은 주제 글을 한 메모 안에 날짜별로 줄줄이 모아요 (예: 엄빠에게 쓰는 편지).</li><li>메모 카드의 ‘🔗 연관 메모 추가’ → <b>새로 쓰기</b> 또는 <b>기존 메모 가져오기</b>를 골라요.</li><li>+로 새 메모를 쓸 때 ‘🔗 연관 메모로 넣기’에서 넣을 메모를 고르면 바로 그 안에 들어가요.</li><li>연관 메모 옆 ↗ 아이콘을 누르면 다시 따로 떼어 내서 독립 메모가 돼요.</li><li>따로 적은 메모를 길게 눌러 ‘📎 다른 메모 안에 연관 메모로 넣기’로 합칠 수도 있어요. 여러 개 골라 [합치기]도 돼요.</li><li>‘할 일’ 분류 메모에는 체크 동그라미가 생겨요.</li></ul></section>
-  <section class="gds"><h3>✅ 할 일</h3><ul><li>위 칸에 적고 Enter를 눌러요. 날짜를 넣으면 마감일 표시가 붙어요.</li><li>동그라미를 누르면 완료되고, 완료한 일은 아래로 모여요.</li></ul></section>
-  <section class="gds"><h3>🔒 안전하게 쓰기</h3><ul><li>모든 내용은 <b>내 폰에만</b> 저장돼요. 아무 데도 보내지 않아요.</li><li>폰을 바꾸거나 앱을 지우기 전에 꼭 <b>백업</b>하세요. 백업 비밀번호는 어디에도 저장되지 않아요.</li><li>앱 잠금 PIN을 잊으면 메모장을 지우고 새로 시작해야 해요. 잠금을 켜기 전에 꼭 백업하세요.</li><li>백업한 지 30일이 지나면 알려 줘요.</li></ul></section>
+  <section class="gds"><h3>✨ 처음 쓰는 법</h3><ul><li>오른쪽 아래 <b>+</b>를 누르면 새로 적어요. 위에서 할 일·계정·계좌·경조사·메모 중 고르면 돼요.</li><li>맨 위 검색 칸에서 사이트·아이디·메모·연관 메모·경조사 이름까지 다 찾아져요.</li><li>메뉴 버블(계정·계좌…)을 길게 누른 채 옆으로 끌면 순서가 바뀌어요.</li><li>앱을 켜면 ‘갓효율 MEMO’ 시작 화면이 잠깐 나와요. 누르면 바로 넘어가요.</li><li>처음에 보이는 예시는 ‘예시 지우기’로 한 번에 지워요.</li></ul></section>
+  <section class="gds"><h3>🏠 홈</h3><ul><li>🎯 <b>올해 목표·버킷리스트</b>가 포스트잇처럼 붙어 있어요. ‘+ 추가’로 적고, 포스트잇을 누르면 고치기·지우기·<b>✔ 이뤘어요!</b>를 할 수 있어요.</li><li>목표는 해마다 따로 저장돼요. 새해엔 빈 포스트잇으로 시작하고, ‘📂 지난 목표’에서 작년 목표를 보거나 못 이룬 목표를 올해로 가져와요.</li><li>✍️ <b>바로 쓰는 메모</b>: 적는 대로 자동 저장되고, [메모로 저장]을 누르면 메모 탭으로 옮겨져요.</li><li>📌 <b>메인 고정</b>: 카드를 길게 눌렀다 떼고 ‘🏠 메인에 고정’을 누르면 홈에 모여요.</li><li>설정 → ‘시작 화면 · 홈’에서 앱을 열 때 첫 화면(홈·마지막 메뉴·메모 등)과 홈에 보일 칸(오늘 할 일·최근 메모 3개 등)을 골라요.</li></ul></section>
+  <section class="gds"><h3>🃏 모든 카드 공통</h3><ul><li>✏️ 고치기 · 🗑 지우기. 지워도 바로 뜨는 <b>되돌리기</b>로 살릴 수 있어요.</li><li>카드를 <b>길게 눌렀다 떼면</b> 정리하기 창이 떠요: 📌 맨 위에 고정 · 🏠 메인에 고정 · 지우기 · 여러 개 골라 지우기 · 모두 가려 두기/보이기</li><li>카드를 <b>길게 누른 채 위아래로 끌면</b> 순서가 바뀌어요.</li><li>적을 때 ‘맨 위에 고정’에 체크해도 맨 위에 있어요 (● 표시, 할 일은 ‘중요’).</li><li>👁 아이콘을 누르면 그 칸만 가리거나 보여요. 앱을 다시 켜도 기억해요.</li><li>자주 쓰는 값은 입력 칸 아래 <b>버블</b>로 나와서 누르면 바로 입력돼요 (한 줄을 넘지 않아요).</li><li>카드 오른쪽 아래 작은 글씨는 작성·수정 시간이에요.</li></ul></section>
+  <section class="gds"><h3>🔑 계정</h3><ul><li>비밀번호는 그대로 적지 말고 <b>초성 힌트</b>만 적어요 (‘초성으로 바꾸기’ 버튼).</li><li>한 사이트에 아이디가 여러 개면 <b>+ 아이디 추가</b>로 이어서 적어요 (최대 5개).</li><li>아이디·비번 힌트마다 👁로 따로 가릴 수 있고, ⧉ 아이콘으로 아이디를 바로 복사해요.</li></ul></section>
+  <section class="gds"><h3>🏦 계좌·번호</h3><ul><li>은행·증권사를 목록에서 고르거나, 자주 쓰는 은행·예금주는 버블로 바로 골라요.</li><li>📋 아이콘을 누르면 ‘은행 번호 예금주’가 한 줄로 복사돼요.</li><li>메모 칸은 여러 줄로 적을 수 있어요 (예: 생활비 통장, 자동이체 날짜).</li><li>통관번호·기타 번호는 ‘통관번호·기타 번호’ 칸으로 바꿔서 적어요.</li><li>설정의 ‘번호 처음부터 보이기’로 모든 번호를 한꺼번에 보이기·가리기 해요.</li></ul></section>
+  <section class="gds"><h3>💌 경조사</h3><ul><li><span style="color:var(--out);font-weight:700">빨강 − = 내가 낸 것</span>, <span style="color:var(--in);font-weight:700">파랑 + = 내가 받은 것</span>. 한 사람에게 낸 것과 받은 것이 한 카드에 함께 보여요.</li><li>이름을 적으면 그 사람과 예전에 주고받은 기록이 바로 보여요.</li><li>‘누구의 경조사’ 칸에 시아버지·친구 아들처럼 적으면 ‘시아버지 [장례]’로 표시돼요.</li><li>맨 위에서 연도를 골라 낸 합계·받은 합계를 봐요. 행사 버블(결혼·장례…)로 골라 보고, 길게 끌어 순서도 바꿔요.</li><li>‘📥 일괄 업로드’: 방명록을 엑셀에서 복사해 붙여 넣고 ‘내가 받은 것 · 장례 · 시아버지’처럼 한 번만 정하면 모두 그렇게 들어가요. 미리 보기에서 칸을 눌러 바로 고치고 ✕로 뺄 수 있어요.</li><li>금액·이름·누구의 경조사는 버블로 빠르게 넣어요.</li><li>설정의 ‘금액 처음부터 보이기’로 모든 금액을 한꺼번에 보이기·가리기 해요.</li><li>사람 카드를 지우면 그 사람 기록이 다 지워져서 한 번 더 물어봐요.</li></ul></section>
+  <section class="gds"><h3>📝 메모</h3><ul><li>분류 버블로 골라 보고, 분류 이름·색은 ‘분류 편집’에서 바꿔요. 길게 눌렀다 떼면 분류를 바로 바꿀 수 있어요.</li><li>긴 메모는 3줄만 보이고, 한 번 누르면 펼쳐져요. <b>두 번 누르면 큰 화면</b>으로 읽어요.</li><li>메모 내용 칸을 <b>두 번 누르면 화면 가득</b> 커져서 쓰기 편해요 (⤢ 버튼도 돼요).</li><li>✏️ 꾸미기 도구: <b>굵게</b>, <s>줄 긋기</s>, 글자 색, 형광펜, 글자 크기. 글자를 먼저 고른 뒤 눌러요 (⌫는 꾸미기 지우기).</li><li>사진은 한 메모에 10장까지 넣을 수 있어요.</li><li><b>🔗 연관 메모</b>: 같은 주제 글을 한 메모 안에 날짜별로 줄줄이 모아요 (예: 엄빠에게 쓰는 편지). ‘🔗 연관 메모 추가’에서 <b>새로 쓰기</b> 또는 <b>기존 메모 가져오기</b>를 골라요.</li><li>+로 새 메모를 쓸 때 ‘🔗 연관 메모로 넣기’에서 넣을 메모를 고르면 바로 그 안에 들어가요.</li><li>연관 메모마다 ↗ 떼어 내기 · ⧉ 복사 · ✏️ 고치기 · 🗑 지우기가 있어요.</li><li>따로 적은 메모를 길게 눌러 ‘📎 다른 메모 안에 연관 메모로 넣기’로 합칠 수도 있어요. 여러 개 골라 [합치기]도 돼요.</li><li>‘할 일’ 분류 메모에는 체크 동그라미가 생겨요.</li></ul></section>
+  <section class="gds"><h3>✅ 할 일</h3><ul><li>위 칸에 적고 Enter를 눌러요. 날짜를 넣으면 마감일 표시가 붙고, 지나면 빨갛게 보여요.</li><li>동그라미를 누르면 완료되고, 완료한 일은 아래로 모여요.</li></ul></section>
+  <section class="gds"><h3>⚙️ 설정</h3><ul><li>이름과 제목 위 작은 문구(예: 깜찍이가 사랑하는)를 바꿀 수 있어요.</li><li>제목 아래 문구는 앱을 열 때마다 랜덤으로 바뀌어요. 직접 추가·삭제할 수 있어요.</li><li>생일을 적어 두면 생일엔 🎂 케이크, 크리스마스엔 ❄️ 눈이 내려요.</li><li>메뉴 순서·시작 화면·홈 칸·번호/금액 보이기·앱 잠금·백업을 여기서 정해요.</li></ul></section>
+  <section class="gds"><h3>🔒 안전하게 쓰기</h3><ul><li>모든 내용은 <b>내 폰에만</b> 저장돼요. 아무 데도 보내지 않아요.</li><li>폰을 바꾸거나 앱을 지우기 전에 꼭 <b>백업</b>하세요. 백업 비밀번호는 어디에도 저장되지 않아요.</li><li>앱 잠금(PIN)은 켜고 끌 수 있어요. 1분 넘게 나가 있으면 다시 잠기고, 5번 틀리면 30초 기다려야 해요.</li><li>PIN을 잊으면 메모장을 지우고 새로 시작해야 해요. 잠금을 켜기 전에 꼭 백업하세요.</li><li>백업한 지 30일이 지나면 알려 줘요.</li></ul></section>
   <p class="note" style="text-align:center;margin-top:14px">made by 갓효율 희영</p>
   <div class="btns" style="justify-content:flex-end"><button type="button" id="gdX" class="pri">닫기</button></div>
 </div></div>
@@ -455,6 +478,8 @@ textarea.f{min-height:120px;resize:vertical}
   <div id="pgL"></div>
   <div class="btns" style="justify-content:flex-end"><button type="button" id="pgX" class="pri">닫기</button></div>
 </div></div>
+
+<div id="mv" class="mv" role="dialog" aria-modal="true" aria-labelledby="mvT" hidden><div class="mvh"><button type="button" id="mvX" aria-label="닫기">← 닫기</button><span style="flex:1"></span><button type="button" id="mvE">✏️ 고치기</button></div><div class="mvb"><div class="mvc" id="mvC"></div><h2 id="mvT"></h2><div class="mvw" id="mvW"></div><div class="mvbody" id="mvB"></div><div class="thumbs" id="mvP"></div></div></div>
 
 <div class="sheet" id="cf" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><div class="pane">
   <h2 id="cfT">정말 지울까요?</h2><p class="note" id="cfN" style="white-space:pre-line"></p>
@@ -545,7 +570,7 @@ function card(x){
     if(x.att)b+=`<div class="row"><span class="k">참석</span><span class="v">${esc(attTxt(x))}</span></div>`;
     if(x.note)b+=`<div class="row"><span class="k">메모</span><span class="v" style="white-space:pre-wrap">${esc(x.note)}</span></div>`;
     b+=`<div class="row"><span class="k"></span><span class="v"></span><button data-hist="${esc(x.title)}">${esc(x.title)} 이력 보기</button></div>`;
-  }else if(x.type==='memo'&&hidF(x,'body')){b+=`<button type="button" class="hidb" data-hf="${x.id}|body">🔒 가려 둔 메모예요 · 눌러서 보기</button>`}else{if(x.body)b+=`<div class="body${openM.has(x.id)?' open':''}" data-bx="${x.id}">${esc(x.body)}</div>`;if(x.photos&&x.photos.length)b+=`<div class="thumbs">${x.photos.map(id=>`<img data-pid="${esc(id)}" alt="메모 사진">`).join('')}</div>`;b+=subsHtml(x)}
+  }else if(x.type==='memo'&&hidF(x,'body')){b+=`<button type="button" class="hidb" data-hf="${x.id}|body">🔒 가려 둔 메모예요 · 눌러서 보기</button>`}else{if(x.body)b+=x.html?`<div class="body rich${openM.has(x.id)?' open':''}" data-bx="${x.id}">${cleanHtml(x.html)}</div>`:`<div class="body${openM.has(x.id)?' open':''}" data-bx="${x.id}">${esc(x.body)}</div>`;if(x.photos&&x.photos.length)b+=`<div class="thumbs">${x.photos.map(id=>`<img data-pid="${esc(id)}" alt="메모 사진">`).join('')}</div>`;b+=subsHtml(x)}
   const mt=x.type==='memo'&&mcOf(x)==='할 일';
   return `<article class="it${x.type==='memo'&&mt&&x.done?' mdone':''}"${x.type==='memo'?` data-mid="${x.id}"`:''} data-oid="${x.id}"><div class="top">${mt?`<button class="mck" data-mdone="${x.id}" aria-label="${x.done?'완료 취소':'완료'}">${x.done?'✓':''}</button>`:''}<span class="kind">${KIND[x.type]}</span>${x.type==='memo'?catB(mcOf(x)):''}${x.type==='gift'?`<span class="dir pm ${x.dir==='in'?'in':''}" aria-label="${x.dir==='in'?'받은 것':'낸 것'}">${x.dir==='in'?'+':'−'}</span>`:''}<h3>${esc(x.title||'(제목 없음)')}</h3>${x.pin?'<span class="pin" aria-label="고정됨">●</span>':''}<div class="act">${x.type==='memo'?ib(`data-hf="${x.id}|body"`,hidF(x,'body')?'eye':'eyeoff',hidF(x,'body')?'보기':'가리기'):''}${ib(`data-edit="${x.id}"`,'edit','고치기')}${ib(`data-del="${x.id}"`,'del','지우기')}</div></div>${b}<div class="cfoot">${x.type==='memo'&&!hidF(x,'body')&&!(x.subs&&x.subs.length)&&!selM?`<button type="button" class="subadd sm" data-subadd="${x.id}">🔗 연관 메모 추가</button>`:''}<span class="when">${whenTxt(x)}</span></div></article>`;
 }
@@ -692,6 +717,24 @@ $('goDone').addEventListener('click',()=>{const g=GOALS.find(x=>x.id===gEdit);if
 $('goDel').addEventListener('click',()=>{const i=GOALS.findIndex(x=>x.id===gEdit);if(i<0)return;GOALS.splice(i,1);saveGoals();$('goS').classList.remove('on');render();toast('목표를 지웠어요')});
 $('pgX').addEventListener('click',()=>$('pgS').classList.remove('on'));
 $('pgL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pc)carryGoals([b.dataset.pc]);if(b.dataset.pcy)carryGoals(GOALS.filter(g=>g.y===+b.dataset.pcy&&!g.done&&!g.moved).map(g=>g.id))});
+try{document.execCommand('styleWithCSS',false,true)}catch(_){}
+$('mBE').addEventListener('input',rteSync);
+$('mBE').addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text/plain');if(t!==undefined){e.preventDefault();document.execCommand('insertText',false,t)}});
+$('mBE').addEventListener('dblclick',e=>{if(!$('rte').classList.contains('fs')){e.preventDefault();rteFS(true)}});
+{let lt=0;$('mBE').addEventListener('touchend',e=>{const n=Date.now();if(n-lt<320&&!$('rte').classList.contains('fs')){e.preventDefault();rteFS(true);lt=0}else lt=n})}
+$('rtb').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('rpop').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('rtb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('mBE').focus();
+  if(b.dataset.rfs){rteFS();return}
+  if(b.dataset.rc){try{document.execCommand('styleWithCSS',false,true)}catch(_){}document.execCommand(b.dataset.rc,false,null);$('rpop').hidden=true;rteSync();return}
+  if(b.dataset.rp){const k=b.dataset.rp,P=$('rpop');if(!P.hidden&&P.dataset.k===k){P.hidden=true;return}P.dataset.k=k;P.innerHTML=RCOL[k].map(([n,v])=>k==='fs'?`<button type="button" data-rv="${v}" style="font-size:${{2:13,3:15,5:19,6:23}[v]}px">${n}</button>`:k==='fc'?`<button type="button" data-rv="${v}"><i style="background:${v}"></i>${n}</button>`:`<button type="button" data-rv="${v}"><i style="background:${v==='transparent'?'#fff':v};${v==='transparent'?'border:1px dashed #9fb0d0':''}"></i>${n}</button>`).join('');P.hidden=false}});
+$('rpop').addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(!b)return;$('mBE').focus();try{document.execCommand('styleWithCSS',false,true)}catch(_){}const k=$('rpop').dataset.k,v=b.dataset.rv;
+  if(k==='fc')document.execCommand('foreColor',false,v);else if(k==='hl'){if(!document.execCommand('hiliteColor',false,v))document.execCommand('backColor',false,v)}else document.execCommand('fontSize',false,v);
+  $('rpop').hidden=true;rteSync()});
+$('mvX').addEventListener('click',closeView);$('mvE').addEventListener('click',()=>{const id=mvId;closeView();openEd(items.find(y=>y.id===id))});
+$('list').addEventListener('dblclick',e=>{if(selM||e.target.closest('button,a,input,textarea'))return;const a=e.target.closest('article[data-mid]');if(a){e.preventDefault();openView(a.dataset.mid)}});
+{let lt=0,lid=null;$('list').addEventListener('touchend',e=>{if(selM||e.target.closest('button,a,input,textarea'))return;const a=e.target.closest('article[data-mid]');if(!a)return;const n=Date.now();if(n-lt<320&&lid===a.dataset.mid){e.preventDefault();lt=0;openView(a.dataset.mid)}else{lt=n;lid=a.dataset.mid}})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mv').hidden)closeView()});
 $('cfX').addEventListener('click',()=>{cfFn=null;$('cf').classList.remove('on')});
 $('cfY').addEventListener('click',()=>{const f=cfFn;cfFn=null;$('cf').classList.remove('on');f&&f()});
 function giftCount(keys){const P=new Set(keys.filter(k=>k.startsWith('p:')).map(k=>k.slice(2)));return {P:[...P],n:items.filter(x=>x.type==='gift'&&P.has(x.title)).length}}
@@ -791,12 +834,26 @@ const QK=[['qkI','acct','user'],['qkO','bank','owner'],['qkB','bank','title'],['
 function drawQk(){QK.forEach(([id,t,f,lab,def])=>{const box=$(id);if(!box)return;const inp=$(box.dataset.to);let vs=qkVals(t,f);if(!vs.length&&def)vs=def;const cur=f==='amt'?inp.value.replace(/\D/g,''):inp.value.trim();box.innerHTML=vs.map(v=>`<button type="button" data-qv="${esc(v)}" class="${v===cur?'on':''}">${esc(lab?lab(v):v)}</button>`).join('');fitQk(box)})}
 function fitQk(box){requestAnimationFrame(()=>{if(!box.clientWidth)return;while(box.children.length>1&&box.scrollWidth>box.clientWidth+1)box.lastElementChild.remove()})}
 document.querySelectorAll('.qk').forEach(box=>{box.addEventListener('click',e=>{const b=e.target.closest('[data-qv]');if(!b)return;const inp=$(box.dataset.to);inp.value=b.dataset.qv;if(inp.id==='cB')syncBank();inp.dispatchEvent(new Event('input'));drawQk()});$(box.dataset.to).addEventListener('input',drawQk)});$('cBs').addEventListener('change',drawQk);
+const RCOL={fc:[['기본','#0b1a3a'],['빨강','#d62839'],['파랑','#1f5fd1'],['초록','#1f9d55'],['주황','#e8770e'],['보라','#7b3fc4'],['회색','#8a94a8']],hl:[['노랑','#fff176'],['분홍','#ffc9d9'],['민트','#c6f2de'],['하늘','#cfe3ff'],['주황','#ffe0b2'],['없음','transparent']],fs:[['작게','2'],['보통','3'],['크게','5'],['아주 크게','6']]};
+function cleanHtml(h){if(!h)return '';const d=new DOMParser().parseFromString('<div>'+h+'</div>','text/html'),root=d.body.firstChild;const OK={B:1,STRONG:1,I:1,EM:1,U:1,S:1,STRIKE:1,DEL:1,SPAN:1,FONT:1,BR:1,DIV:1,P:1,MARK:1};const ST=['color','background-color','font-weight','font-size','text-decoration','text-decoration-line','font-style'];
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType===1&&/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE)$/.test(c.tagName)){c.remove();return}if(c.nodeType!==1||!OK[c.tagName]){if(c.nodeType===1){walk(c);c.replaceWith(...c.childNodes)}else c.remove();return}
+    let st='';if(c.style)ST.forEach(k=>{const v=c.style.getPropertyValue(k);if(v&&!/url|expression/i.test(v))st+=k+':'+v+';'});
+    if(c.tagName==='FONT'){const sp=d.createElement('span');const fz={1:'x-small',2:'small',3:'medium',4:'large',5:'x-large',6:'xx-large',7:'xxx-large'}[c.getAttribute('size')];if(fz)st+='font-size:'+fz+';';const col=c.getAttribute('color');if(col&&/^#?[\w(),. %]+$/.test(col))st+='color:'+col+';';sp.append(...c.childNodes);c.replaceWith(sp);if(st)sp.setAttribute('style',st);walk(sp);return}
+    [...c.attributes].forEach(a=>c.removeAttribute(a.name));if(st)c.setAttribute('style',st);walk(c)})};
+  walk(root);return root.innerHTML}
+const isRich=h=>/<(b|strong|s|strike|del|span|font|i|em|u|mark)[\s>]/i.test(h||'');
+function rteSync(){const e=$('mBE');$('mB').value=e.innerText.replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').trim();e.classList.toggle('empty',!e.textContent.trim())}
+function rteFS(on){const w=$('rte');const v=on===undefined?!w.classList.contains('fs'):on;w.classList.toggle('fs',v);document.body.classList.toggle('rtefs',v);{const fb=$('rtb').querySelector('.rfsb');fb.textContent=v?'완료':'⤢';fb.setAttribute('aria-label',v?'크게 쓰기 끝내기':'크게 쓰기')}$('rpop').hidden=true;if(v)setTimeout(()=>$('mBE').focus(),30)}
+let mvId=null;function openView(id){const x=items.find(y=>y.id===id);if(!x||x.type!=='memo')return;if(hidF(x,'body')){toast('가려 둔 메모예요. 👁를 눌러 먼저 보이게 해 주세요');return}mvId=id;$('mvC').innerHTML=catB(mcOf(x));$('mvT').textContent=x.title||'제목 없음';$('mvW').textContent=whenTxt(x);
+  $('mvB').innerHTML=x.html?cleanHtml(x.html):esc(x.body||'');$('mvB').classList.toggle('rich',!!x.html);$('mvP').innerHTML=(x.photos||[]).map(id=>`<img data-pid="${esc(id)}" alt="메모 사진">`).join('');hydrate($('mv'));$('mv').hidden=false;document.body.classList.add('rtefs');$('mvX').focus()}
+function closeView(){$('mv').hidden=true;document.body.classList.remove('rtefs');mvId=null}
 function openEd(x){
   editId=x?x.id:null;$('edT').textContent=x?'고치기':'새로 적기';
   Object.keys(F).forEach(k=>$(k).value='');edPh=x&&x.type==='memo'&&x.photos?x.photos.slice():[];edNew={};$('mPf').value='';drawEdPh();['gR','gE','gH','gAt'].forEach(k=>$(k).selectedIndex=0);{const cur=x&&x.type==='memo'?mcOf(x):'';const opts=[...MCATS];if(cur&&!opts.includes(cur))opts.push(cur);$('mC').innerHTML=opts.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');$('mC').value=(tab==='memo'&&mCat!=='all'&&opts.includes(mCat))?mCat:opts[0]}$('pn').checked=!!(x&&x.pin);
   const t=x?x.type:(tab==='all'?'acct':tab);setType(t);
   if(x)Object.entries(F).forEach(([k,f])=>{if(document.querySelector(`[data-for="${t}"] #${k}`))$(k).value=x[f]||''});
   $('mSub').style.display=x&&x.type==='memo'?'':'none';
+  {const e=$('mBE');e.innerHTML=x&&x.type==='memo'?(x.html?cleanHtml(x.html):esc(x.body||'').replace(/\n/g,'<br>')):'';rteSync();rteFS(false)}
   $('mParW').style.display=x?'none':'';$('mPar').innerHTML='<option value="">따로 새 메모로 저장</option>'+items.filter(y=>y.type==='memo').sort((a,b)=>okey(a)-okey(b)).map(y=>`<option value="${y.id}">${esc(y.title||'제목 없음')} 안에 넣기</option>`).join('');$('mPar').value='';
   drawMids(x&&x.type==='acct'&&x.more?x.more:[]);syncBank();drawQk();setTimeout(gAtSync,0);
   {$('gNames').innerHTML=[...new Set(items.filter(x=>x.type==='gift').map(x=>x.title))].map(n=>`<option value="${esc(n)}">`).join('');
@@ -816,6 +873,7 @@ $('fm').addEventListener('submit',e=>{
   if(editType==='acct'){o.more=readMids().filter(m=>m.user||m.hint)}
   if(editType==='memo'&&!editId&&$('mPar').value){const t=items.find(y=>y.id===$('mPar').value);if(t){if(!o.title&&!o.body&&!edPh.length){toast('제목이나 내용을 적어 주세요');return}Object.entries(edNew).forEach(([k,v])=>{if(edPh.includes(k))PDB.put(k,v).catch(()=>{})});
     const nu={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:today(),title:o.title||'',body:o.body||'',ts:Date.now()};if(edPh.length)nu.photos=edPh.slice();t.subs=t.subs||[];t.subs.push(nu);t.sample=false;openSub.add(t.id);save();closeAll();if(tab!=='memo'&&tab!=='all')tab='memo';render();toast(`‘${t.title||'제목 없음'}’ 안에 연관 메모로 넣었어요`);return}}
+  if(editType==='memo'){const h=cleanHtml($('mBE').innerHTML);if(isRich(h))o.html=h;else o.html='';}
   if(editType==='memo'){o.photos=edPh.slice();if(!o.title&&!o.body&&o.photos.length)o.title='사진 메모'}
   if(!o.title&&!o.body&&!o.value){toast('제목이나 내용을 적어 주세요');return}
   if(editType==='memo'){const old=editId?(items.find(x=>x.id===editId).photos||[]):[];Object.entries(edNew).forEach(([k,v])=>{if(edPh.includes(k))PDB.put(k,v).catch(()=>toast('사진을 저장하지 못했어요'))});old.filter(k=>!edPh.includes(k)).forEach(k=>PDB.del(k).catch(()=>{}))}
