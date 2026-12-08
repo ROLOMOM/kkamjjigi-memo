@@ -1,5 +1,5 @@
 // 깜찍이의 메모장 — 오프라인 실행용. 인터넷이 되면 항상 최신 화면을, 안 되면 저장해 둔 화면을 엽니다.
-const CACHE = 'kkamjjigi-v86';
+const CACHE = 'kkamjjigi-v88';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
