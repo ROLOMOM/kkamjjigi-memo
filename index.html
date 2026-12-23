@@ -251,7 +251,7 @@ button.ib{width:32px;height:32px;min-height:32px;min-width:32px;padding:0;displa
 .party b{display:block;font-size:18px}.party span{color:var(--mute);font-size:14px}
 .flame{transform-origin:50% 100%;animation:fl .6s ease-in-out infinite alternate}
 @keyframes fl{to{transform:scale(.8,1.15)}}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:5;transform:translateZ(0);contain:strict}
 </style>
 <div class="party" id="party"><svg id="pIcon" viewBox="0 0 84 84" aria-hidden="true"></svg><div><b id="pTitle"></b><span id="pSub"></span></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -486,6 +486,7 @@ textarea.f{min-height:120px;resize:vertical}
       <div class="hsecs" id="hsecs"><label><input type="checkbox" data-hs="goal"> 🎯 목표·버킷리스트</label><label><input type="checkbox" data-hs="quick"> ✍️ 바로 쓰는 메모</label><label><input type="checkbox" data-hs="home"> 📌 메인 고정</label><label><input type="checkbox" data-hs="today"> ✅ 오늘·지난 할 일</label><label><input type="checkbox" data-hs="recent"> 📝 최근 메모 3개</label></div>
       <h2 style="font-size:19px;margin-top:22px">메인 화면 맨 위</h2>
       <p class="note">나한테 필요한 것만 켜 두세요. 끈 만큼 메인 화면이 넓어져요. (내 폰에만 적용돼요)</p>
+      <label class="cbt"><input type="checkbox" id="fxShow"><span>특별한 날 눈·꽃가루 효과<br><small>크리스마스·생일에 화면에 눈이나 꽃가루가 내려요 (약 15초)</small></span></label>
       <label class="cbt"><input type="checkbox" id="loveShow"><span>제목 위 작은 문구 보이기<br><small id="loveShowN">예: 깜찍이가 사랑하는</small></span></label>
       <label class="cbt"><input type="checkbox" id="tagShow"><span>제목 아래 랜덤 문구 보이기<br><small>켜면 한 줄로만 나와요 · 문구는 아래 ‘제목 아래 문구’에서 고쳐요</small></span></label>
       <label for="tabStyle" style="margin-top:12px">메뉴 모양</label><select class="f" id="tabStyle"><option value="grid">① 작은 네모 아이콘 두 줄</option><option value="stext">② 이름만 한 줄 (옆으로 밀어 보기)</option><option value="sicon">③ 아이콘만 한 줄 (옆으로 밀어 보기)</option><option value="none">④ 메뉴 없애기 (남색 막대 서랍으로만)</option><option value="fav">자주 가는 메뉴만 (나머지는 서랍)</option><option value="scroll">아이콘 + 이름 한 줄 (옆으로 밀어 보기)</option><option value="line">글자만 한 줄 (예전 모양)</option></select>
@@ -1745,18 +1746,20 @@ $('bdM').innerHTML='<option value="">월</option>'+Array.from({length:12},(_,i)=
 $('bdD').innerHTML='<option value="">일</option>'+Array.from({length:31},(_,i)=>`<option value="${String(i+1).padStart(2,'0')}">${i+1}일</option>`).join('');
 const CAKE='<ellipse cx="42" cy="74" rx="34" ry="6" fill="#0b1a3a" opacity=".12"/><rect x="12" y="44" width="60" height="28" rx="6" fill="#0b1a3a"/><rect x="18" y="26" width="48" height="22" rx="6" fill="#ffffff" stroke="#0b1a3a" stroke-width="3"/><path d="M12 52q7 7 15 0t15 0t15 0t15 0" fill="none" stroke="#8fb6ff" stroke-width="4"/><circle cx="30" cy="37" r="2.5" fill="#ff8fb3"/><circle cx="42" cy="37" r="2.5" fill="#8fb6ff"/><circle cx="54" cy="37" r="2.5" fill="#ff8fb3"/>'+[30,42,54].map(x=>`<rect x="${x-2}" y="12" width="4" height="14" rx="1.5" fill="#8fb6ff"/><path class="flame" d="M${x} 2q5 6 0 10q-5-4 0-10z" fill="#ffb347"/>`).join('');
 const TREE='<ellipse cx="42" cy="78" rx="26" ry="4" fill="#0b1a3a" opacity=".12"/><rect x="38" y="66" width="8" height="10" rx="2" fill="#0b1a3a"/><path d="M42 8L64 38H52L70 62H14L32 38H20Z" fill="#0b1a3a"/><path d="M42 2l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z" fill="#ffd166"/><circle cx="36" cy="34" r="3" fill="#ff8fb3"/><circle cx="50" cy="44" r="3" fill="#8fb6ff"/><circle cx="32" cy="54" r="3" fill="#ffd166"/><circle cx="54" cy="58" r="3" fill="#ff8fb3"/>';
-let fxRun=null;
+let fxRun=null,fxFit=null,fxOn=true;try{fxOn=localStorage.getItem('mymemo.fx')!=='0'}catch(_){}
+function fxStop(){if(fxRun)cancelAnimationFrame(fxRun);fxRun=null;const c=$('fx');c.width=1;c.height=1;c.style.display='none'}
+addEventListener('resize',()=>{if(fxRun&&fxFit)fxFit()});
 function party(){const sp=special(),n=myName||'너';$('party').classList.toggle('on',!!sp);if(fxRun){cancelAnimationFrame(fxRun);fxRun=null;const c=$('fx');c.getContext('2d').clearRect(0,0,c.width,c.height)}
   if(!sp)return;
   if(sp==='bday'){$('pIcon').innerHTML=CAKE;$('pTitle').textContent=`생일 축하해요, ${n}!`;$('pSub').textContent='오늘 하루는 메모보다 케이크가 먼저예요.'}
   else{$('pIcon').innerHTML=TREE;$('pTitle').textContent='메리 크리스마스!';$('pSub').textContent=`${n}의 메모장에도 눈이 와요.`}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const c=$('fx'),x=c.getContext('2d');let W,H;const fit=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!fxOn)return;
+  const c=$('fx'),x=c.getContext('2d');let W,H;const fit=()=>{const d=Math.min(2,devicePixelRatio||1);W=Math.round(c.clientWidth||innerWidth);H=Math.round(c.clientHeight||innerHeight);c.width=Math.round(W*d);c.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H)};fit();fxFit=fit;c.style.display='';
   const t0=performance.now();
   if(sp==='xmas'){const F=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*3,v:.4+Math.random()*1.1,w:Math.random()*6}));
-    const step=t=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(143,170,220,.75)';F.forEach(f=>{f.y+=f.v;f.x+=Math.sin(t/900+f.w)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()});fxRun=requestAnimationFrame(step)};fxRun=requestAnimationFrame(step)}
+    const step=t=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(c.width/W,0,0,c.width/W,0,0);if(t-t0>15000||document.hidden){fxStop();return}x.fillStyle='rgba(143,170,220,.75)';F.forEach(f=>{f.y+=f.v;f.x+=Math.sin(t/900+f.w)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()});fxRun=requestAnimationFrame(step)};fxRun=requestAnimationFrame(step)}
   else{const C=['#0b1a3a','#8fb6ff','#ff8fb3','#ffd166'],P=Array.from({length:120},()=>({x:Math.random()*W,y:-Math.random()*H*.6,w:5+Math.random()*6,h:3+Math.random()*4,v:1.5+Math.random()*2.5,a:Math.random()*6,s:(Math.random()-.5)*.2,c:C[Math.floor(Math.random()*4)]}));
-    const step=t=>{x.clearRect(0,0,W,H);if(t-t0>5000){fxRun=null;return}P.forEach(p=>{p.y+=p.v;p.a+=p.s;x.save();x.translate(p.x+Math.sin(p.a)*8,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});fxRun=requestAnimationFrame(step)};fxRun=requestAnimationFrame(step)}
+    const step=t=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(c.width/W,0,0,c.width/W,0,0);if(t-t0>5000||document.hidden){fxStop();return}P.forEach(p=>{p.y+=p.v;p.a+=p.s;x.save();x.translate(p.x+Math.sin(p.a)*8,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});fxRun=requestAnimationFrame(step)};fxRun=requestAnimationFrame(step)}
 }
 addEventListener('hashchange',()=>{li=-1;nextLine();party()});
 $('tag').addEventListener('click',nextLine);
@@ -1764,6 +1767,7 @@ let tagShow=false;try{tagShow=localStorage.getItem('mymemo.tagshow')==='1'}catch
 var loveShow=true,sOpen=false;try{loveShow=localStorage.getItem('mymemo.loveshow')!=='0';sOpen=localStorage.getItem('mymemo.sopen')==='1'}catch(_){}
 const applyTag=()=>{$('tag').style.display=tagShow?'':'none';$('tagShow').checked=tagShow;$('loveTop').style.display=loveShow&&loveTxt?'':'none';$('loveShow').checked=loveShow;$('loveShowN').textContent=loveTxt?'예: '+loveTxt:'지금은 문구가 비어 있어요 (이름 정하기에서 적어요)';$('sOpen').checked=sOpen;$('tabStyle').value=TSTYLE;$('tabLab').value=TLAB;$('favMode').value=FAVSEL?'pick':'auto';$('tabLab').disabled=['line','stext','sicon','none'].includes(TSTYLE);$('srchBtn').style.display=sOpen?'none':'';$('sClose').style.display=sOpen?'none':'';if(sOpen)$('sbox').classList.add('on');else if(!$('q').value)$('sbox').classList.remove('on');fitTitle()};applyTag();
 const setPref=(k,v)=>{try{localStorage.setItem(k,v?'1':'0')}catch(_){}};
+$('fxShow').checked=fxOn;$('fxShow').addEventListener('change',e=>{fxOn=e.target.checked;try{localStorage.setItem('mymemo.fx',fxOn?'1':'0')}catch(_){}if(!fxOn)fxStop();else party()});
 $('loveShow').addEventListener('change',e=>{loveShow=e.target.checked;setPref('mymemo.loveshow',loveShow);applyTag()});
 function openDrw(){const vis=TORD.filter(t=>!THIDE.includes(t)),c=t=>t==='todo'?items.filter(x=>x.type==='todo'&&!x.done).length:0;
   $('drwL').innerHTML=['all',...vis].map(t=>`<button type="button" data-dt="${t}" aria-pressed="${tab===t}"><span class="ti">${TI[t]}</span><span class="tl">${t==='all'?'홈':TL[t]}</span>${c(t)?`<span class="n">${c(t)}</span>`:''}${TUSE[t]&&favTabs(vis).includes(t)&&TSTYLE==='fav'?'<span class="fv">자주</span>':''}</button>`).join('')+(THIDE.length?`<p class="note" style="margin:8px 4px 0">숨긴 메뉴 ${THIDE.length}개는 설정에서 다시 켤 수 있어요.</p>`:'');
